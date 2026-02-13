@@ -1,0 +1,224 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    
+    --green-400: hsl(172, 67%, 45%);
+    --green-900: hsl(183, 100%, 15%);
+    --grey-500: hsl(186, 14%, 43%);
+    --grey-400: hsl(184, 14%, 56%);
+    --grey-200: hsl(185, 41%, 84%);
+    --grey-50: hsl(189, 47%, 97%);
+    --white: hsl(0, 100%, 100%);
+    --error-red: hsl(13, 70%, 60%);
+
+    --font-space: 'Space Mono', monospace;
+}
+
+body {
+    font-family: var(--font-space);
+    background-color: var(--grey-200);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+.image {
+    margin-bottom: 2.5rem;
+}
+
+
+.card {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 1.5625rem;
+    width: 100%;
+    max-width: 375px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+
+.card__calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card__label-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.375rem; /* 6px */
+}
+
+.card__section-title {
+    color: var(--grey-500);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.card__error-msg {
+    color: var(--error-red);
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: none;
+}
+
+.card__input-section {
+    background-color: var(--grey-50);
+    display: flex;
+    align-items: center;
+    padding: 0.375rem 1rem;
+    border-radius: 0.3125rem;
+    border: 2px solid transparent;
+    transition: border 0.2s ease;
+}
+
+.card__input-section:focus-within {
+    border-color: var(--green-400);
+}
+
+.card__input-section.error {
+    border-color: var(--error-red);
+}
+
+.card__input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-900);
+    outline: none;
+}
+
+
+.card__select-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.card__select-btn {
+    background-color: var(--green-900);
+    color: var(--white);
+    border: none;
+    border-radius: 0.3125rem;
+    padding: 0.625rem;
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card__select-btn:hover {
+    background-color: var(--grey-200);
+    color: var(--green-900);
+}
+
+.card__select-btn.active {
+    background-color: var(--green-400);
+    color: var(--green-900);
+}
+
+.card__select-input {
+    background-color: var(--grey-50);
+    text-align: right;
+    padding: 0 0.75rem;
+    border-radius: 0.3125rem;
+    border: 2px solid transparent;
+}
+
+
+.card__result {
+    background-color: var(--green-900);
+    border-radius: 0.9375rem;
+    padding: 2.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card__results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5625rem;
+    margin-bottom: 2.1875rem;
+}
+
+.card__result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__result-title {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.card__result-subtitle {
+    color: var(--grey-400);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: block;
+}
+
+.card__result-amount {
+    color: var(--green-400);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.card__reset-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background-color: var(--green-400);
+    color: var(--green-900);
+    border: none;
+    border-radius: 0.3125rem;
+    font-family: inherit;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.card__reset-btn:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+/* --- Desktop Layout --- */
+@media (min-width: 50rem) { /* 800px */
+    .card {
+        max-width: 920px; /* 920px */
+        flex-direction: row;
+        padding: 2.8125rem;
+    }
+
+    .card__calculator, .card__result {
+        width: 50%;
+    }
+
+    .card__select-list-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card__result-amount {
+        font-size: 3rem; /* 48px */
+    }
+}
